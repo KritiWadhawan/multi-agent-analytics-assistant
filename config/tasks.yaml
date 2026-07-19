@@ -1,0 +1,47 @@
+classify_and_plan_task:
+  description: >
+    Read the user's request: "{user_request}".
+    Classify the intent, decide which specialist agent(s) are needed, and
+    produce a short step-by-step work plan for the crew.
+  expected_output: >
+    A short work plan naming which agent(s) will be used and what each will do.
+  agent: supervisor_agent
+
+analyst_task:
+  description: >
+    Using the dataset at "{dataset_path}", profile the data, check data
+    quality, suggest relevant KPIs, and propose a dashboard layout. Use the
+    profile_dataframe, suggest_kpi_metrics, generate_dashboard_layout, and
+    validate_sql_safety tools as well as the MCP tools (mcp_profile_csv,
+    mcp_detect_data_quality_issues, mcp_generate_kpi_catalog) where useful.
+  expected_output: >
+    A business-facing summary covering dataset profile, data quality
+    findings, recommended KPIs, and a recommended dashboard layout.
+  agent: data_analyst_agent
+
+scientist_task:
+  description: >
+    Using the dataset at "{dataset_path}", recommend ML use cases, suggest
+    feature engineering ideas, flag data risks, and propose evaluation
+    metrics and a pipeline plan. Use the recommend_ml_problem_type,
+    suggest_feature_engineering, detect_ml_data_risks,
+    recommend_evaluation_metrics, and create_ml_pipeline_plan tools as well
+    as the MCP tools (mcp_recommend_ml_use_cases,
+    mcp_feature_engineering_suggestions, mcp_anomaly_detection_summary)
+    where useful.
+  expected_output: >
+    A business-facing summary covering ML use cases, feature engineering
+    ideas, data risks, evaluation metrics, and a pipeline plan.
+  agent: data_scientist_agent
+
+final_answer_task:
+  description: >
+    Combine the Data Analyst and Data Scientist outputs into one final
+    structured answer for the user request "{user_request}". Validate the
+    structure using validate_final_response_structure before returning it.
+  expected_output: >
+    A final answer containing the sections: Direct Answer, Dataset Summary,
+    Data Quality Findings, Recommended KPIs, Recommended Dashboard, ML Use
+    Cases, Feature Engineering Ideas, Risks and Limitations, Next Steps, and
+    Agent Work Summary.
+  agent: supervisor_agent
